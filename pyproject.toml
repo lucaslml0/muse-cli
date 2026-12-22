@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "muse-cli"
+version = "0.6.2"
+description = "Command-line client for your personal muse.ai AI agent: chat, automate, and manage side chats, feed, goals, ideas, and sessions from the terminal. No browser needed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nik", email = "mntechsurvey@gmail.com" }]
+keywords = ["muse", "muse.ai", "cli", "telegram", "agent"]
+dependencies = [
+    "curl-cffi>=0.11",
+    "noiseprotocol>=0.3",
+    "protobuf>=5.0",
+]
+
+[project.scripts]
+muse-cli = "muse_cli.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lucaslml0/muse-cli"
+Repository = "https://github.com/lucaslml0/muse-cli"
+
+[tool.hatch.build]
+artifacts = [
+    "src/muse_cli/routes.json",
+    "src/muse_cli/desc0.bin.b64",
+    "src/muse_cli/desc1.bin.b64",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/muse_cli"]

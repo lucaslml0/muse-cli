@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+dist/
+build/
+*.egg-info/
+.venv/
+# Never commit credentials or local config
+cookies.txt
+telegram.json
+telegram-state.json
+config.json
+chat.json
+update.json
+*.token
+.env
