@@ -259,7 +259,10 @@ def find_action_id(cookies, name=SUBSCRIPTION_ACTION_NAME, page="https://muse.ai
     h = {"User-Agent": UA, "Cookie": cookies}
     html = rq.get(page, headers=h, impersonate="chrome", timeout=30).text
     pat = re.compile(r'createServerReference\)\("([0-9a-f]{20,})",[^)]{0,120}"' + re.escape(name) + '"')
-    todo, seen = set(re.findall(r"/_next/static/chunks/[A-Za-z0-9_.-]+\.js", html)), set()
+    # Chunk paths moved to /_next/static/immutable/chunks/ (2026-12);
+    # accept both layouts so a rollback does not break the scan again.
+    todo, seen = set(re.findall(
+        r"/_next/static/(?:immutable/)?chunks/[A-Za-z0-9_.-]+\.js", html)), set()
 
     def get(path):
         try:
@@ -276,7 +279,7 @@ def find_action_id(cookies, name=SUBSCRIPTION_ACTION_NAME, page="https://muse.ai
                 if m:
                     return m.group(1)
                 todo.update("/_next/" + c for c in
-                            re.findall(r"static/chunks/[A-Za-z0-9_.-]+\.js", text))
+                            re.findall(r"static/(?:immutable/)?chunks/[A-Za-z0-9_.-]+\.js", text))
     return None
 
 
