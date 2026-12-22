@@ -10,8 +10,7 @@
 # The MAA sync option is for machines running MAA (MuseAutoApprove):
 # it installs scripts/sync-maa-cookies.sh to ~/.local/bin so a watchdog
 # can keep muse-cli's cookies.txt injected with MAA's live hatch_sess
-# (and restart the telegram bot when it changes). The same injection is
-# built in as `muse-cli auth sync-maa` either way.
+# (and restart the telegram bot when it changes).
 set -euo pipefail
 
 REPO="https://github.com/lucaslml0/muse-cli.git"
@@ -57,12 +56,12 @@ if [[ "$WITH_MAA" == "1" ]]; then
   fi
   chmod +x "$dest"
   echo "Installed $dest"
-  echo "Check the injection once:  muse-cli auth sync-maa --check"
+  echo "Check the injection once:  SYNC_NO_RESTART=1 $dest"
   echo "Then call the script from your watchdog loop, e.g. every 60s:"
   echo "  $dest"
   echo "Defaults: MAA cookies at ~/workspace/muse-guardian/MuseAutoApprove/data/cookies.json"
   echo "Override with MAA_COOKIES / BOT_COOKIES / BOT_RUN env vars (see script header)."
 fi
 
-echo "Next: muse-cli auth export   # or: muse-cli auth sync-maa (MAA machines)"
+echo "Next: muse-cli auth export   # MAA machines: run sync-maa-cookies.sh instead"
 echo "Then: muse-cli status"

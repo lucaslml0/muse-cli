@@ -16,9 +16,10 @@ Nik Ships, MIT) as actually run in production, with two changes:
   `desc1.bin.b64`) so the source tree is plain UTF-8 text; the decoded
   bytes are identical to the original `desc*.bin`.
 
-Version is bumped to 0.6.3 to distinguish this build. `muse-cli update`
-and the daily update check track this repository. The MAA session
-injection script is maintained here too, as an install option (below).
+This is the 0.6.1 build as run in production, kept at version 0.6.1.
+`muse-cli update` and the daily update check track this repository.
+The MAA session injection script is maintained here too, as an
+install option (below).
 
 ## Install
 
@@ -27,7 +28,7 @@ Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/)
 
 ```bash
 uv tool install git+https://github.com/lucaslml0/muse-cli.git
-muse-cli --version   # muse-cli 0.6.3
+muse-cli --version   # muse-cli 0.6.1
 ```
 
 Or use the installer, which offers the optional MAA session sync:
@@ -47,10 +48,7 @@ When MAA re-authenticates, muse-cli's own copy goes stale and gateway
 calls 401. The injection copies MAA's current `hatch_sess` into
 muse-cli's `cookies.txt` whenever it differs:
 
-- Built in, always available: `muse-cli auth sync-maa [--check]`
-  (`--maa-cookies PATH` or `$MAA_COOKIES` for a non-default location;
-  respects `--profile`; never prints the cookie value).
-- `--with-maa-sync` additionally installs
+- `--with-maa-sync` installs
   [`scripts/sync-maa-cookies.sh`](scripts/sync-maa-cookies.sh) to
   `~/.local/bin/` for watchdog use: call it every ~60s and before
   (re)starting the telegram bot; it locks against restore paths,
@@ -165,10 +163,9 @@ src/muse_cli/
   tgapi.py      Telegram Bot API client
   tgbot.py      Telegram bot (incl. group mention filter)
   update.py     update check / self-upgrade via this repo
-  maa_sync.py   MAA session injection (`auth sync-maa`)
   routes.json   258 gateway methods
   desc*.bin.b64 protobuf descriptors (base64)
-scripts/sync-maa-cookies.sh   watchdog wrapper for MAA injection (optional install)
+scripts/sync-maa-cookies.sh   MAA session injection script (optional install)
 install.sh                    installer with --with-maa-sync option
 pyproject.toml
 ```

@@ -14,9 +14,7 @@
 # Idempotent: when the two already match it does nothing and exits 0.
 # Optional install component: `install.sh --with-maa-sync` puts this in
 # ~/.local/bin; call it from a watchdog loop (e.g. every 60s) and before
-# (re)starting the bot. The same injection logic is built into muse-cli
-# as `muse-cli auth sync-maa` (src/muse_cli/maa_sync.py) — keep the two
-# in step when editing either.
+# (re)starting the bot.
 # Best-effort: never fail the caller, never print cookie values; logs
 # only names, lengths and actions.
 # Env overrides: MAA_COOKIES, BOT_COOKIES, BOT_RUN (bot start script;
