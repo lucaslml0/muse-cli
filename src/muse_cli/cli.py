@@ -148,6 +148,18 @@ def cmd_auth_list(args):
         print(f"{mark} {r['name']:<{width}}  {state:<11}  {r['dir']}")
 
 
+def cmd_auth_sync_maa(args):
+    """Inject MAA's live hatch_sess into this profile's cookies.txt."""
+    from .maa_sync import sync_maa_cookies
+    result = sync_maa_cookies(
+        maa_cookies=getattr(args, "maa_cookies", None),
+        bot_cookies=COOKIES_FILE,
+        check_only=getattr(args, "check", False))
+    out(result)
+    if result["status"] in ("no-maa-session", "error"):
+        sys.exit(1)
+
+
 def load_config():
     import secrets
     cfg = {}
@@ -2373,6 +2385,20 @@ def main(argv=None):
                                  "Read-only: no network, nothing is created.")
     q.add_argument("--json", action="store_true", help="print as JSON")
     q.set_defaults(fn=cmd_auth_list)
+    q = a.add_parser(
+        "sync-maa",
+        help="inject MAA's live muse.ai session (hatch_sess) into this profile's cookies.txt",
+        description="Copy the current hatch_sess from MAA (MuseAutoApprove) "
+                    "cookies.json into this profile's cookies.txt when it "
+                    "differs. Idempotent; never prints the cookie value. "
+                    "For watchdog use with bot restart, see "
+                    "scripts/sync-maa-cookies.sh in the repository.")
+    q.add_argument("--maa-cookies", metavar="PATH", default=None,
+                   help="MAA cookies.json (default: $MAA_COOKIES or "
+                        "~/workspace/muse-guardian/MuseAutoApprove/data/cookies.json)")
+    q.add_argument("--check", action="store_true",
+                   help="report only (in-sync / would-sync), write nothing")
+    q.set_defaults(fn=cmd_auth_sync_maa)
 
     sub.add_parser("chat", help="interactive chat (the default with no command)").set_defaults(fn=_chat)
     sub.add_parser("status", help="VM, session count, unread, identity").set_defaults(fn=cmd_status)
